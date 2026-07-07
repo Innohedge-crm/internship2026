@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INNOHEDGE 인턴 오리엔테이션</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A; --navy2:#162435; --navy3:#1E3347; --navy4:#243D55;
+  --gold:#C9A84C; --gold2:#E2C46A;
+  --white:#FFFFFF; --off:#F0F4F8; --muted:#8A9BB0;
+  --l1:#7B6EF6; --l2:#4D9FE8; --l3:#3ABFA0; --l4:#6DC95A; --l5:#F2A930;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --r:10px; --r2:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--navy);color:var(--white);line-height:1.7;font-size:15px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:rgba(13,27,42,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Inter',sans-serif;font-weight:700;font-size:17px;letter-spacing:2px;color:var(--white)}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+
+/* ── HERO ── */
+.hero{padding:72px 36px 56px;max-width:960px;margin:0 auto;text-align:center;position:relative}
+.hero::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse at center,rgba(201,168,76,.10) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.35);padding:4px 16px;border-radius:100px;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:15px;color:var(--muted);max-width:580px;margin:10px auto 36px;font-weight:300}
+.hero-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hero-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--r2);padding:16px 10px;text-align:center}
+.hero-card-val{font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--gold2)}
+.hero-card-lbl{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* ── SECTION ── */
+.section{max-width:960px;margin:0 auto;padding:64px 36px}
+.section-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px}
+.section-title{font-size:clamp(22px,3.5vw,30px);font-weight:700;margin-bottom:10px;letter-spacing:-.3px}
+.section-desc{font-size:14px;color:var(--muted);max-width:640px;margin-bottom:36px;line-height:1.7}
+.divider{height:1px;background:var(--border);margin:0}
+
+/* ── COMPANY INFO ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--r2);padding:20px}
+.info-label{font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.info-value{font-size:15px;font-weight:500;color:var(--white);line-height:1.5}
+.info-value.gold{color:var(--gold2)}
+
+/* ── PRODUCT TABS ── */
+.tab-wrap{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden}
+.tab-bar{display:flex;border-bottom:1px solid var(--border2)}
+.tab-btn{flex:1;padding:14px 10px;font-size:13px;font-weight:500;cursor:pointer;background:transparent;border:none;color:var(--muted);font-family:'Noto Sans KR',sans-serif;transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab-btn.on{color:var(--white);border-bottom-color:var(--gold)}
+.tab-panel{display:none;padding:28px}
+.tab-panel.on{display:block}
+.prod-row{display:grid;grid-template-columns:140px 1fr;gap:0;margin-bottom:2px}
+.prod-key{font-size:12px;color:var(--muted);padding:9px 12px;background:var(--navy3);border-radius:6px 0 0 6px;display:flex;align-items:center}
+.prod-val{font-size:13px;padding:9px 14px;background:var(--navy4);border-radius:0 6px 6px 0;display:flex;align-items:center;color:var(--white)}
+.prod-badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;margin-right:6px}
+.b-green{background:rgba(58,191,160,.2);color:#3ABFA0}
+.b-yellow{background:rgba(242,169,48,.2);color:#F2A930}
+.b-red{background:rgba(239,80,80,.2);color:#EF5050}
+.b-blue{background:rgba(77,159,232,.2);color:#4D9FE8}
+.prod-highlight{margin-top:16px;padding:12px 14px;background:rgba(201,168,76,.08);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:13px;color:var(--muted);line-height:1.6}
+.prod-highlight strong{color:var(--gold)}
+
+/* ── COMPARISON TABLE ── */
+.compare-table{width:100%;border-collapse:separate;border-spacing:0 4px}
+.compare-table th{padding:10px 14px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1px;text-align:left;text-transform:uppercase}
+.compare-table th:first-child{width:140px}
+.compare-table td{padding:12px 14px;font-size:13px;background:var(--navy3);vertical-align:middle}
+.compare-table td:first-child{background:var(--navy2);color:var(--muted);font-size:12px;border-radius:8px 0 0 8px;font-weight:500}
+.compare-table td:nth-child(2){border-radius:0}
+.compare-table td:nth-child(3){border-radius:0}
+.compare-table td:last-child{border-radius:0 8px 8px 0}
+.compare-table tr.hl td{background:rgba(201,168,76,.08)}
+.compare-table tr.hl td:first-child{background:rgba(201,168,76,.12);color:var(--gold)}
+.col-head{text-align:center;font-weight:600;font-size:13px}
+.col-head.active{color:var(--gold2)}
+.check{color:#3ABFA0;font-size:15px}
+.cross{color:#EF5050;font-size:15px}
+.half{color:#F2A930;font-size:13px}
+
+/* ── FLOW DIAGRAM ── */
+.flow-section{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--r2);padding:28px;margin-bottom:20px}
+.flow-title{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:20px}
+.flow-row{display:flex;align-items:center;gap:0;margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto}
+.flow-node{flex-shrink:0;border-radius:var(--r);padding:14px 18px;text-align:center;min-width:140px}
+.flow-node-top{font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+.flow-node-name{font-size:13px;font-weight:600}
+.flow-node-sub{font-size:11px;margin-top:3px;opacity:.7}
+.flow-arrow{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:0 8px}
+.arrow-line{width:40px;height:2px;background:var(--border2);position:relative}
+.arrow-line::after{content:'▶';position:absolute;right:-8px;top:-8px;font-size:11px;color:var(--muted)}
+.arrow-label{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.fn-client{background:rgba(77,159,232,.15);border:1px solid rgba(77,159,232,.3)}
+.fn-client .flow-node-name{color:#4D9FE8}
+.fn-broker{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3)}
+.fn-broker .flow-node-name{color:var(--gold2)}
+.fn-lp{background:rgba(123,110,246,.15);border:1px solid rgba(123,110,246,.3)}
+.fn-lp .flow-node-name{color:#7B6EF6}
+.fn-market{background:rgba(58,191,160,.12);border:1px solid rgba(58,191,160,.3)}
+.fn-market .flow-node-name{color:#3ABFA0}
+
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab-card{border-radius:var(--r2);padding:20px}
+.ab-a{background:rgba(58,191,160,.08);border:1px solid rgba(58,191,160,.25)}
+.ab-b{background:rgba(239,80,80,.06);border:1px solid rgba(239,80,80,.2)}
+.ab-head{font-size:15px;font-weight:700;margin-bottom:12px}
+.ab-head.green{color:#3ABFA0}
+.ab-head.red{color:#EF5050}
+.ab-item{display:flex;gap:8px;font-size:13px;margin-bottom:7px;line-height:1.5}
+.ab-icon{flex-shrink:0;margin-top:1px}
+
+/* ── LP SECTION ── */
+.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.lp-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--r2);padding:18px}
+.lp-num{font-family:'Inter',sans-serif;font-size:28px;font-weight:700;color:var(--gold);opacity:.5;margin-bottom:8px}
+.lp-name{font-size:14px;font-weight:600;margin-bottom:6px}
+.lp-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.lp-example{margin-top:10px;font-size:11px;padding:5px 8px;background:var(--navy3);border-radius:5px;color:var(--muted)}
+
+/* ── SUMMARY BOX ── */
+.summary-box{background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.25);border-radius:var(--r2);padding:24px 28px;margin-top:20px}
+.summary-title{font-size:15px;font-weight:600;color:var(--gold2);margin-bottom:14px}
+.summary-item{display:flex;gap:10px;font-size:13px;margin-bottom:8px;color:var(--muted);line-height:1.6}
+.summary-item strong{color:var(--white)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:24px 36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-logo{font-family:'Inter',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px}
+.footer-logo span{color:var(--gold)}
+footer p{font-size:11px;color:var(--muted)}
+
+@media(max-width:720px){
+  nav{padding:0 16px}.nav-links{display:none}
+  .section{padding:48px 16px}
+  .hero{padding:48px 16px 40px}
+  .hero-cards{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr}
+  .ab-grid{grid-template-columns:1fr}
+  .lp-grid{grid-template-columns:1fr}
+  .flow-row{gap:0}
+  .flow-node{min-width:100px;padding:10px 8px}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">INNO<span>HEDGE</span></div>
+  <ul class="nav-links">
+    <li><a href="#company">회사 소개</a></li>
+    <li><a href="#products">금융상품</a></li>
+    <li><a href="#compare">상품 비교</a></li>
+    <li><a href="#broker">브로커 & LP</a></li>
+    <li><a href="#abook">A-Book 구조</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">2026 SUMMER INTERNSHIP · ORIENTATION</div>
+  <h1>INNOHEDGE에 <em>오신 것을</em><br>환영합니다</h1>
+  <p class="hero-sub">이 자료는 INNOHEDGE의 사업과 취급 상품을 이해하기 위한 인턴 오리엔테이션 자료입니다. FX/CFD 시장의 구조부터 브로커의 역할까지 차근차근 설명합니다.</p>
+  <div class="hero-cards">
+    <div class="hero-card"><div class="hero-card-val">Pure A-Book</div><div class="hero-card-lbl">브로커 구조</div></div>
+    <div class="hero-card"><div class="hero-card-val">Labuan FSA</div><div class="hero-card-lbl">정규 라이선스</div></div>
+    <div class="hero-card"><div class="hero-card-val">FX / CFD</div><div class="hero-card-lbl">취급 상품</div></div>
+    <div class="hero-card"><div class="hero-card-val">MT5</div><div class="hero-card-lbl">거래 플랫폼</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMPANY INFO -->
+<section class="section" id="company">
+  <div class="section-eyebrow">COMPANY OVERVIEW</div>
+  <div class="section-title">INNOHEDGE LIMITED 회사 소개</div>
+  <p class="section-desc">INNOHEDGE LIMITED는 말레이시아 라부안(Labuan)에 설립된 정규 FX/CFD 브로커입니다. 한국 및 신흥 아시아 시장을 주요 타겟으로 운영 중입니다.</p>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-label">회사명</div><div class="info-value">INNOHEDGE LIMITED</div></div>
+    <div class="info-card"><div class="info-label">라이선스</div><div class="info-value gold">Labuan FSA · MB/24/0126<br><a href="https://www.labuanfsa.gov.my/financial-institutions-directory?f=6937a2e70f6995c77d871d37" target="_blank" rel="noopener" style="font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-weight:400">Financial Institutions Directory | Labuan FSA ↗</a></div></div>
+    <div class="info-card"><div class="info-label">법인 번호</div><div class="info-value">LL20738</div></div>
+    <div class="info-card"><div class="info-label">설립지</div><div class="info-value">Labuan, Malaysia</div></div>
+    <div class="info-card"><div class="info-label">취급 상품</div><div class="info-value">FX(외환), CFD — 금(XAUUSD), 인덱스, 원자재</div></div>
+    <div class="info-card"><div class="info-label">거래 플랫폼</div><div class="info-value">MetaTrader 5 (MT5)</div></div>
+    <div class="info-card"><div class="info-label">브로커 구조</div><div class="info-value gold">Pure A-Book (STP/ECN)</div></div>
+    <div class="info-card"><div class="info-label">주요 타겟 시장</div><div class="info-value">한국, 일본, 베트남, 인도, 태국</div></div>
+    <div class="info-card"><div class="info-label">웹사이트</div><div class="info-value">www.innohed.com</div></div>
+    <div class="info-card"><div class="info-label">이메일</div><div class="info-value">support@innohed.com</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-eyebrow">FINANCIAL PRODUCTS</div>
+  <div class="section-title">금융상품이란 무엇인가?</div>
+  <p class="section-desc">금융시장에는 다양한 상품이 있습니다. INNOHEDGE가 취급하는 FX/CFD를 이해하기 위해 주요 상품 유형의 특징을 먼저 파악합니다.</p>
+
+  <div class="tab-wrap">
+    <div class="tab-bar">
+      <button class="tab-btn on" onclick="showTab(0)">📈 주식 (현물)</button>
+      <button class="tab-btn" onclick="showTab(1)">📦 선물 (Futures)</button>
+      <button class="tab-btn" onclick="showTab(2)">💱 FX/CFD 마진 ★</button>
+    </div>
+
+    <!-- 주식 현물 -->
+    <div class="tab-panel on" id="tab0">
+      <div class="prod-row"><div class="prod-key">거래 대상</div><div class="prod-val">실제 주식을 매수·매도 (소유권 이전)</div></div>
+      <div class="prod-row"><div class="prod-key">거래 장소</div><div class="prod-val">KRX(한국거래소), NYSE, NASDAQ 등 공식 거래소</div></div>
+      <div class="prod-row"><div class="prod-key">거래 시간</div><div class="prod-val">거래소 운영시간만 가능 (한국 09:00~15:30)</div></div>
+      <div class="prod-row"><div class="prod-key">레버리지</div><div class="prod-val"><span class="prod-badge b-red">없음</span> 투자금 전액 필요</div></div>
+      <div class="prod-row"><div class="prod-key">공매도(숏)</div><div class="prod-val"><span class="prod-badge b-yellow">제한적</span> 차입 필요, 규제 존재</div></div>
+      <div class="prod-row"><div class="prod-key">만기</div><div class="prod-val"><span class="prod-badge b-green">없음</span> 보유 기간 제한 없음</div></div>
+      <div class="prod-row"><div class="prod-key">배당·의결권</div><div class="prod-val"><span class="prod-badge b-green">있음</span> 실제 주주 권리 보유</div></div>
+      <div class="prod-highlight">💡 가장 직관적인 투자 방법이지만, 전액 현금이 필요하고 거래소 운영시간에만 매매 가능합니다. 삼성전자 주식 1주를 산다면 그 주식의 실제 소유자가 됩니다.</div>
+    </div>
+
+    <!-- 선물 -->
+    <div class="tab-panel" id="tab1">
+      <div class="prod-row"><div class="prod-key">거래 대상</div><div class="prod-val">미래 특정 시점에 특정 가격으로 사고팔기로 한 계약</div></div>
+      <div class="prod-row"><div class="prod-key">거래 장소</div><div class="prod-val">CME(시카고상업거래소), EUREX 등 공식 선물거래소</div></div>
+      <div class="prod-row"><div class="prod-key">거래 시간</div><div class="prod-val">거의 24시간 (전자거래 기준)</div></div>
+      <div class="prod-row"><div class="prod-key">레버리지</div><div class="prod-val"><span class="prod-badge b-yellow">있음</span> 증거금만으로 거래 가능</div></div>
+      <div class="prod-row"><div class="prod-key">공매도(숏)</div><div class="prod-val"><span class="prod-badge b-green">자유롭게 가능</span></div></div>
+      <div class="prod-row"><div class="prod-key">만기</div><div class="prod-val"><span class="prod-badge b-red">있음</span> 월물 만기 시 롤오버 또는 정산</div></div>
+      <div class="prod-row"><div class="prod-key">가격 구성</div><div class="prod-val">현물가 + 금리·보관비 = 선물가 (베이시스 존재)</div></div>
+      <div class="prod-highlight">💡 만기가 있어 관리가 필요합니다. 예: 금 선물(COMEX)은 매월 만기가 돌아오면 다음 달 계약으로 갈아타야(롤오버) 합니다. 기관투자자나 헤지 목적에 주로 사용됩니다.</div>
+    </div>
+
+    <!-- FX/CFD -->
+    <div class="tab-panel" id="tab2">
+      <div class="prod-row"><div class="prod-key">거래 대상</div><div class="prod-val"><strong>가격 차이(Difference)만 현금 정산</strong> — 실물 소유 없음</div></div>
+      <div class="prod-row"><div class="prod-key">거래 장소</div><div class="prod-val">OTC(장외시장) — 브로커를 통해 직접 거래</div></div>
+      <div class="prod-row"><div class="prod-key">거래 시간</div><div class="prod-val"><span class="prod-badge b-green">24시간 5일</span> 월~금 (FX 기준)</div></div>
+      <div class="prod-row"><div class="prod-key">레버리지</div><div class="prod-val"><span class="prod-badge b-green">있음</span> INNOHEDGE 최대 1:100</div></div>
+      <div class="prod-row"><div class="prod-key">공매도(숏)</div><div class="prod-val"><span class="prod-badge b-green">자유롭게 가능</span> 하락에도 수익 가능</div></div>
+      <div class="prod-row"><div class="prod-key">만기</div><div class="prod-val"><span class="prod-badge b-green">없음</span> 단, 오버나잇 스왑 비용 발생</div></div>
+      <div class="prod-row"><div class="prod-key">취급 상품</div><div class="prod-val">EURUSD, USDJPY 등 FX 페어 / XAUUSD(금) / 주가지수 CFD</div></div>
+      <div class="prod-row"><div class="prod-key">비용 구조</div><div class="prod-val">스프레드(매수·매도 가격 차이) + 오버나잇 스왑</div></div>
+      <div class="prod-highlight">⭐ <strong>INNOHEDGE의 핵심 상품입니다.</strong> 예: XAUUSD $2,000에 매수 → $2,100에 청산 → 실제 금 없이 $100 차익만 정산. 1랏(100oz) 기준 레버리지 1:100이면 $2,000 증거금으로 $200,000 포지션 운용 가능.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARE -->
+<section class="section" id="compare">
+  <div class="section-eyebrow">PRODUCT COMPARISON</div>
+  <div class="section-title">3가지 상품 한눈에 비교</div>
+  <p class="section-desc">주식(현물), 선물, FX/CFD 마진 상품의 핵심 차이점을 비교합니다. INNOHEDGE가 FX/CFD를 선택한 이유를 이해할 수 있습니다.</p>
+
+  <div style="overflow-x:auto">
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="col-head">📈 주식 (현물)</th>
+        <th class="col-head">📦 선물</th>
+        <th class="col-head active">💱 FX/CFD (마진)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>실물 소유</td><td><span class="check">✓</span> 소유권 있음</td><td><span class="cross">✗</span> 계약만</td><td><span class="cross">✗</span> 차액만 정산</td></tr>
+      <tr><td>레버리지</td><td><span class="cross">✗</span> 없음</td><td><span class="half">△</span> 일부 가능</td><td><span class="check">✓</span> 최대 1:100</td></tr>
+      <tr><td>만기일</td><td><span class="check">✓</span> 없음</td><td><span class="cross">✗</span> 월물 만기</td><td><span class="check">✓</span> 없음</td></tr>
+      <tr><td>거래 시간</td><td>거래소 시간만</td><td>거의 24시간</td><td>24시간 5일</td></tr>
+      <tr><td>하락장 수익</td><td><span class="cross">✗</span> 어려움</td><td><span class="check">✓</span> 가능</td><td><span class="check">✓</span> 자유롭게</td></tr>
+      <tr><td>최소 진입 자금</td><td>주식 전액 필요</td><td>증거금 필요</td><td>소액 증거금</td></tr>
+      <tr class="hl"><td>비용 구조</td><td>수수료, 세금</td><td>수수료, 롤오버</td><td>스프레드 + 스왑</td></tr>
+      <tr class="hl"><td>거래 장소</td><td>공식 거래소</td><td>공식 선물거래소</td><td>OTC(브로커)</td></tr>
+      <tr class="hl"><td>INNOHEDGE 취급</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> 핵심 상품</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BROKER & LP -->
+<section class="section" id="broker">
+  <div class="section-eyebrow">BROKER & LIQUIDITY PROVIDER</div>
+  <div class="section-title">브로커와 LP(유동성 공급자)란?</div>
+  <p class="section-desc">FX/CFD 시장에서 고객의 주문이 어떻게 처리되는지 이해하려면 브로커와 LP의 역할을 알아야 합니다.</p>
+
+  <!-- LP Types -->
+  <div class="lp-grid">
+    <div class="lp-card">
+      <div class="lp-num">01</div>
+      <div class="lp-name">🏦 브로커 (Broker)</div>
+      <div class="lp-desc">고객과 직접 계약을 맺고 거래 플랫폼(MT5)을 제공하는 회사입니다. 고객의 주문을 접수하고 LP로 전달하거나 내부에서 처리합니다. 라이선스 보유 의무가 있습니다.</div>
+      <div class="lp-example">예: INNOHEDGE (Labuan FSA)</div>
+    </div>
+    <div class="lp-card">
+      <div class="lp-num">02</div>
+      <div class="lp-name">💧 LP (Liquidity Provider)</div>
+      <div class="lp-desc">브로커에게 실시간 매수·매도 가격(호가)을 제공하는 대형 금융기관입니다. 브로커의 고객 주문을 실제로 체결하는 상대방입니다.</div>
+      <div class="lp-example">대형 금융기관 (비공개)</div>
+    </div>
+    <div class="lp-card">
+      <div class="lp-num">03</div>
+      <div class="lp-name">🌐 인터뱅크 시장</div>
+      <div class="lp-desc">LP들이 서로 거래하는 최상위 외환시장입니다. JP Morgan, Citi, Deutsche Bank 등 글로벌 대형 은행들이 참여합니다. 여기서 형성된 가격이 전체 FX 시장의 기준이 됩니다.</div>
+      <div class="lp-example">예: JP Morgan, Citi, Deutsche Bank</div>
+    </div>
+  </div>
+
+  <!-- A-Book Flow -->
+  <div class="flow-section">
+    <div class="flow-title">📊 A-Book 구조에서 주문이 처리되는 흐름</div>
+    <div class="flow-row">
+      <div class="flow-node fn-client">
+        <div class="flow-node-top">STEP 1</div>
+        <div class="flow-node-name">고객</div>
+        <div class="flow-node-sub">MT5에서 주문</div>
+      </div>
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">주문 전송</div>
+      </div>
+      <div class="flow-node fn-broker">
+        <div class="flow-node-top">STEP 2</div>
+        <div class="flow-node-name">INNOHEDGE</div>
+        <div class="flow-node-sub">A-Book Broker</div>
+      </div>
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">전가(Pass-through)</div>
+      </div>
+      <div class="flow-node fn-lp">
+        <div class="flow-node-top">STEP 3</div>
+        <div class="flow-node-name">LP</div>
+        <div class="flow-node-sub">유동성 공급자</div>
+      </div>
+      <div class="flow-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">헤지/체결</div>
+      </div>
+      <div class="flow-node fn-market">
+        <div class="flow-node-top">STEP 4</div>
+        <div class="flow-node-name">인터뱅크</div>
+        <div class="flow-node-sub">글로벌 FX 시장</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:14px">INNOHEDGE는 고객 주문을 LP로 <strong style="color:var(--gold)">100% 전가(Pass-through)</strong>합니다. 브로커가 고객의 반대 포지션을 취하지 않으므로 이해충돌이 없습니다.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- A-BOOK vs B-BOOK -->
+<section class="section" id="abook">
+  <div class="section-eyebrow">A-BOOK vs B-BOOK</div>
+  <div class="section-title">브로커의 두 가지 수익 구조</div>
+  <p class="section-desc">브로커가 고객 주문을 어떻게 처리하느냐에 따라 A-Book과 B-Book으로 나뉩니다. 이 차이가 INNOHEDGE의 핵심 경쟁력입니다.</p>
+
+  <div class="ab-grid">
+    <div class="ab-card ab-a">
+      <div class="ab-head green">✅ A-Book (Pure STP/ECN)</div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>고객 주문을 LP로 <strong>100% 전가</strong></span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>브로커 수익 = <strong>스프레드 마크업 + 커미션</strong>으로만 구성</span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>고객이 수익을 내도 <strong>브로커 손실 없음</strong></span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>고객이 많이 거래할수록 브로커 수익 ↑ → <strong>이해관계 일치</strong></span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>수익 고객에게도 <strong>동일 조건 유지</strong></span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>출금 거부 인센티브 없음 → <strong>출금 원활</strong></span></div>
+    </div>
+    <div class="ab-card ab-b">
+      <div class="ab-head red">⚠️ B-Book (Market Maker)</div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>고객 주문을 <strong>내부에서 처리</strong> (LP 미전가)</span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>브로커가 고객의 <strong>반대 포지션</strong> = 고객 손실이 브로커 수익</span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>고객이 수익을 내면 <strong>브로커가 손실</strong></span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>수익 고객에게 <strong>스프레드 확대, 슬리피지 유발</strong> 가능</span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>초기에 낮은 스프레드, 높은 레버리지로 유인</span></div>
+      <div class="ab-item"><span class="ab-icon">→</span><span>수익 고객 출금 지연·거부 사례 발생</span></div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-title">📌 핵심 요약 — INNOHEDGE를 이해하는 3가지 포인트</div>
+    <div class="summary-item"><span>①</span><span><strong>Pure A-Book 구조:</strong> 모든 고객 주문은 LP로 전가됩니다. INNOHEDGE는 고객의 반대 포지션을 절대 취하지 않습니다.</span></div>
+    <div class="summary-item"><span>②</span><span><strong>수익의 원천:</strong> 스프레드 마크업과 커미션이 INNOHEDGE의 수익입니다. 고객이 수익을 내도 브로커 수익은 유지됩니다. 이해충돌이 없습니다.</span></div>
+    <div class="summary-item"><span>③</span><span><strong>스프레드와 레버리지:</strong> B-Book보다 스프레드가 다소 높고 레버리지(1:100)가 낮을 수 있습니다. 이는 실제 LP 비용을 반영하는 정직한 구조의 결과입니다.</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>
+  <div class="footer-logo">INNO<span>HEDGE</span> <span style="font-weight:300;font-size:12px;color:var(--muted);margin-left:8px">2026 Summer Internship</span></div>
+  <p>INNOHEDGE LIMITED · Labuan FSA MB/24/0126 · support@innohed.com</p>
+  <p style="color:var(--muted)">본 자료는 내부 교육용입니다</p>
+</footer>
+
+<script>
+function showTab(i){
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('on',i===j));
+}
+</script>
+</body>
+</html>
